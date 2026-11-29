@@ -24,4 +24,4 @@ models:
       - name: germination_rate
         description: "seeds_germinated divided by packet_size, from 0 (none grew) to 1 (all grew). The packet claims 0.8."
         data_tests:
-          - not_null              
+          - not_null
