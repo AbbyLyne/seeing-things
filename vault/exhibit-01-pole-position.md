@@ -42,3 +42,8 @@ The exhibit page computes these in code. Before publishing, its numbers must mat
 | Finishing positions bounded at 1 and 20 | By design | Limitation; noted on the page |
 | Only classified finishers included | 216 non-finishers dropped; some late retirements still classified | Survivorship risk; stretch check Saturday: do front-runners retire less often? |
 | Relationship is roughly a straight line | Residuals vs fitted plot, `plot(m_team, which = 1)` | Red line stays near zero: a straight line is a fair summary. Lower-left edge shows the floor at 1st place; the biggest misses (e.g. row 19) are front-runners classified near the back after late retirements |
+
+## Links
+- Technique: [[correlation]] (Spearman's is the rank-based version)
+- Concept: [[confounding]]
+- Bias: [[narrative-fallacy]]

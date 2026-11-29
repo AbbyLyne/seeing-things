@@ -19,9 +19,9 @@ summary: "Honest seed packets swing wildly when they're small; the spread shrink
 
 ## Check figures (fill in after running r/seed_sim_plot.R)
 - Packets: 12,000 (6 sizes × 2,000)
-- 10-seed packets with 6 or fewer: 
-- Middle 95%, 5-seed packets: 
-- Middle 95%, 500-seed packets: 
+- 10-seed packets with 6 or fewer: 11.7% (234 of 2,000); with 6 or more: 96.6%
+- Middle 95%, 5-seed packets: 40% to 100%
+- Middle 95%, 500-seed packets: 76.4% to 83.4%
 
 ## Links
 - Concept: [[law-of-large-numbers]]

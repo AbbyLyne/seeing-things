@@ -1,0 +1,138 @@
+{
+  "nodes": [
+    {
+      "id": "exhibit-01-pole-position",
+      "type": "concept",
+      "wing": "",
+      "status": "seed",
+      "summary": "",
+      "degree": 6
+    },
+    {
+      "id": "exhibit-02-seed-simulator",
+      "type": "exhibit",
+      "wing": "Mostly Noise",
+      "status": "seed",
+      "summary": "Honest seed packets swing wildly when they're small; the spread shrinks with the square root of packet size.",
+      "degree": 6
+    },
+    {
+      "id": "confounding",
+      "type": "concept",
+      "wing": "Decision Corridor",
+      "status": "seed",
+      "summary": "A hidden factor that drives both things, making their link look stronger than it is.",
+      "degree": 4
+    },
+    {
+      "id": "correlation",
+      "type": "technique",
+      "wing": "The Cabinet of Coincidences",
+      "status": "seed",
+      "summary": "Two numbers that rise and fall together.",
+      "degree": 4
+    },
+    {
+      "id": "law-of-large-numbers",
+      "type": "concept",
+      "wing": "Mostly Noise",
+      "status": "seed",
+      "summary": "Bigger samples settle closer to the truth; the wobble shrinks with the square root of the sample size.",
+      "degree": 5
+    },
+    {
+      "id": "law-of-small-numbers",
+      "type": "bias",
+      "wing": "",
+      "status": "seed",
+      "summary": "Expecting a small sample to look like the whole population.",
+      "degree": 4
+    },
+    {
+      "id": "monte-carlo-simulation",
+      "type": "technique",
+      "wing": "Mostly Noise",
+      "status": "seed",
+      "summary": "Answer 'how likely is this by chance?' by simulating it thousands of times with a fixed seed.",
+      "degree": 3
+    },
+    {
+      "id": "narrative-fallacy",
+      "type": "bias",
+      "wing": "",
+      "status": "seed",
+      "summary": "Turning events into a neat cause-and-effect story after the fact.",
+      "degree": 2
+    }
+  ],
+  "links": [
+    {
+      "source": "exhibit-01-pole-position",
+      "target": "confounding"
+    },
+    {
+      "source": "exhibit-01-pole-position",
+      "target": "correlation"
+    },
+    {
+      "source": "exhibit-01-pole-position",
+      "target": "narrative-fallacy"
+    },
+    {
+      "source": "exhibit-02-seed-simulator",
+      "target": "law-of-small-numbers"
+    },
+    {
+      "source": "exhibit-02-seed-simulator",
+      "target": "monte-carlo-simulation"
+    },
+    {
+      "source": "exhibit-02-seed-simulator",
+      "target": "law-of-large-numbers"
+    },
+    {
+      "source": "confounding",
+      "target": "exhibit-01-pole-position"
+    },
+    {
+      "source": "confounding",
+      "target": "correlation"
+    },
+    {
+      "source": "correlation",
+      "target": "exhibit-01-pole-position"
+    },
+    {
+      "source": "correlation",
+      "target": "confounding"
+    },
+    {
+      "source": "law-of-large-numbers",
+      "target": "exhibit-02-seed-simulator"
+    },
+    {
+      "source": "law-of-large-numbers",
+      "target": "law-of-small-numbers"
+    },
+    {
+      "source": "law-of-small-numbers",
+      "target": "exhibit-02-seed-simulator"
+    },
+    {
+      "source": "law-of-small-numbers",
+      "target": "law-of-large-numbers"
+    },
+    {
+      "source": "monte-carlo-simulation",
+      "target": "exhibit-02-seed-simulator"
+    },
+    {
+      "source": "monte-carlo-simulation",
+      "target": "law-of-large-numbers"
+    },
+    {
+      "source": "narrative-fallacy",
+      "target": "exhibit-01-pole-position"
+    }
+  ]
+}

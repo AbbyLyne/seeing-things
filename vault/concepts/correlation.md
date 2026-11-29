@@ -19,3 +19,6 @@ summary: "Two numbers that rise and fall together."
 
 ## Watch out for
 - [[apophenia]] makes us see meaning in any correlation.
+
+## Seen in exhibits
+- [[exhibit-01-pole-position]]
