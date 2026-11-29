@@ -11,3 +11,14 @@ exposures:
       - ref('f1_grid_vs_finish')
     owner:
       name: Abby Brazell
+
+  - name: seed_simulator
+    label: "Seed probability simulator"
+    type: analysis
+    maturity: medium          # v1: lower than Exhibit 1 until it's polished
+    url: https://abbylyne.github.io/seeing-things/stories/seed-simulator.html
+    description: "Exhibit 2 (Mostly Noise), published 29 Nov 2026. SYNTHETIC data. Reads the story mart's Parquet in R."
+    depends_on:
+      - ref('seed_germination_packets')
+    owner:
+      name: Abby Brazell   

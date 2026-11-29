@@ -25,3 +25,16 @@ models:
 
       - name: team_avg_gained
         description: "Average places_gained for the driver's team in that season, repeated on every row for that team and season. Compares a driver with their team's typical race."
+
+      - name: seed_germination_packets
+        description: "Exhibit 2 story table. SYNTHETIC. One row per simulated seed packet, written to Parquet for R."
+        columns:
+          - name: packet_key
+            description: "Packet size and packet number joined, e.g. '10-7'. Unique per row."
+            data_tests:
+              - unique
+              - not_null
+          - name: germination_rate
+            description: "seeds_germinated / packet_size, from 0 to 1. A custom test checks it matches the counts."
+            data_tests:
+              - not_null  
