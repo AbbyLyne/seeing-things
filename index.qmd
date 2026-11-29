@@ -10,9 +10,11 @@ We're brilliant at spotting patterns, and just as good at seeing things that are
 
 ::: {.callout-note}
 ## Now showing
+**Exhibit 2:** [Was the seed packet lying, or were you unlucky?](stories/seed-simulator.qmd) (Mostly Noise)
+
 **Exhibit 1:** [Does pole position decide an F1 race?](stories/f1-pole-position.qmd) (Decision Corridor)
 
-More exhibits open over the coming weeks; next up, a seed-packet simulator in Mostly Noise.
+More exhibits open over the coming weeks; next up, the Correlation Machine in the Cabinet of Coincidences.
 :::
 
 ## The wings

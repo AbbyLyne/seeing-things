@@ -1,0 +1,146 @@
+---
+title: "Small packets swing wildly; big ones keep their promise"
+subtitle: "Was the seed packet lying, or were you unlucky?"
+date: last-modified
+author: "Abby Brazell"
+wing: "Mostly Noise"
+verdict: "Coincidence"
+technique: "Monte Carlo simulation of a binomial process; funnel plot"
+brain-trap: "Belief in the law of small numbers"
+echo-exhibit: ""                    # the Echo (small schools) has no exhibit page yet
+categories: [Mostly Noise, Coincidence]
+image: "images/seed-sim-hero.png"
+data-synthetic: true
+filters:
+  - include-code-files              # shows real files in the Looking Glass, so code can't drift
+execute:
+  echo: false                       # code lives in the Looking Glass, not inline
+  warning: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Paths are from the repo root because _quarto.yml sets execute-dir: project.
+library(tidyverse); library(arrow)
+
+source("r/seed_sim_plot.R")   # packets, by_size, funnel, share_6, small, big, hero, alt_text
+
+# Short helpers for numbers quoted in the text
+pct <- function(x, digits = 0) paste0(formatC(100 * unname(x), format = "f", digits = digits), "%")
+num <- function(x) format(x, big.mark = ",")
+```
+
+::: {.callout-warning appearance="minimal"}
+**Synthetic data.** Every number on this page comes from simulated seed packets, not real ones. That's the point: we know the truth (every packet is an honest 80%), so any gap you see is pure chance.
+:::
+
+A seed packet promises that 80% of its seeds will grow. You plant 10 and only 6 come up. Was the packet lying? Usually not. Small samples swing much further than our gut expects, and the smaller the sample, the wilder the swing.
+
+::: {.callout-note appearance="minimal"}
+**Verdict: Coincidence** · Wing: Mostly Noise · Technique: Monte Carlo simulation of a binomial process, shown as a funnel plot · Brain trap: belief in the law of small numbers
+:::
+
+## Double Take: guess first
+
+Before you scroll: imagine a packet where every seed has exactly an 80% chance of growing, and nothing else (age, weather, your planting) makes any difference. You plant 10. **How often would 6 or fewer grow, by pure chance alone?** Pick a number: 1%, 5%, 12% or 25%? Write it down.
+
+::: {.callout-tip collapse="true" title="Take a second look"}
+In `r num(sum(packets$packet_size == 10))` simulated 10-seed packets, **`r pct(share_6)`** grew 6 or fewer. That's about one honest packet in `r round(1 / share_6)`. A single disappointing small packet is weak evidence that anything is wrong. 
+
+My guess before running the simulation was 15%: in this simple model, with nothing else affecting the seeds, most packets should land near 8 of 10. With real-world factors (shelf life, temperature, how I grow them) I'd have guessed 20–30%, and that instinct is right: real packets swing *more* than this simulation does (see Assumptions, below).
+:::
+
+## The picture
+
+```{r}
+#| label: fig-hero
+#| fig-width: 8
+#| fig-height: 5.5
+#| fig-cap: "Each blue dot is one simulated packet. The grey funnel shows where 95% of honest packets should land; the orange bars show where the middle 95% of simulated packets actually landed."
+#| fig-alt: !expr alt_text
+hero
+```
+
+**Take a second look:** the funnel is wide on the left and narrow on the right. A 5-seed packet can come in anywhere from `r pct(small$lo95)` to `r pct(small$hi95)` and still be honest. A 500-seed packet almost never strays outside `r pct(big$lo95)` to `r pct(big$hi95)`. Nothing about the seeds changed; only the packet size.
+
+::: {.looking-glass}
+::: {.panel-tabset}
+## Python: simulate
+
+```{.python include="../python/seed_sim.py" start-line=10 end-line=37}
+```
+
+What to notice: the fixed seed (`default_rng(2026)`), so every run gives the same packets; `rng.binomial()`, which plants a whole batch of packets in one line; and the `assert` checks, which stop the script if a count is impossible.
+
+## SQL: shape the data
+
+```{.sql include="../dbt/models/marts/story/seed_germination_packets.sql"}
+```
+
+What to notice: the staging model recomputes the rate from the counts, casting to `DECIMAL` first so it divides correctly on every warehouse (on Fabric, 7 / 10 would be 0). The story mart then writes the packets to Parquet for R.
+
+## R: summarise and draw
+
+```{.r include="../r/seed_sim_plot.R" start-line=15 end-line=38}
+```
+
+What to notice: `group_by()` and `summarise()` work like SQL's `GROUP BY`; `quantile()` finds the middle 95% of simulated packets; and `qbinom()` draws the funnel straight from the maths, so the chart compares the simulation with theory.
+:::
+:::
+
+## How it works
+
+**Technique:** a Monte Carlo simulation of a binomial process (family: chance and simulation). Each seed either grows or doesn't, with the same 80% chance, so the number that grow in a packet follows a binomial distribution. Simulating 2,000 packets at each of six sizes shows the whole range of honest results.
+
+**Why it fits the variables:** the outcome is a **count** out of a fixed number of tries (seeds grown out of seeds planted), and each try is yes/no. That's exactly what a binomial describes. A germination rate is just the average of a 0 or 1 for each seed.
+
+**The chart:** a **funnel plot**, the standard way to compare rates from groups of different sizes. Statisticians recommend it for comparing hospitals and schools because it avoids misleading league tables (Spiegelhalter, 2005). Anything inside the funnel is consistent with chance.
+
+## How big is the effect?
+
+The spread shrinks with the **square root** of the packet size: 100 times more seeds makes the spread only 10 times smaller. The simulation matches the maths at every size:
+
+```{r}
+#| label: spread-table
+by_size |>
+  transmute(
+    `Seeds per packet` = packet_size,
+    `Packets simulated` = num(packets),
+    `Typical stray (simulated)` = pct(sim_sd, 1),
+    `Typical stray (maths)` = pct(theory_sd, 1),
+    `Middle 95% of packets` = paste(pct(lo95), "to", pct(hi95))
+  ) |>
+  knitr::kable(align = "rrrrr")
+```
+
+"Typical stray" is the standard deviation: how far a packet's rate usually sits from 80%. With 2,000 packets per size, the simulated values are themselves precise to within a few tenths of a percentage point, which is why they line up with the maths so closely.
+
+## The brain trap: belief in the law of small numbers
+
+We expect a small sample to look like the whole, as if 10 seeds should behave like a million. Tversky and Kahneman named this the "belief in the law of small numbers" (1971, *Psychological Bulletin*). It makes us read noise as a signal: a "bad batch", a "lucky streak", a "brilliant" small school.
+
+## Verdict: Coincidence
+
+Every packet in this simulation is honest, yet small packets regularly look broken. One disappointing small packet is weak evidence of anything. To judge a supplier fairly, you'd plant a lot more seeds, or compare many packets against the funnel.
+
+## Echo: why small schools top (and bottom) the league tables
+
+The same shape turns up in education. Small schools appear at the very top of exam league tables, and also at the very bottom, because their results swing more. Howard Wainer called the square-root rule behind it "the most dangerous equation" (Wainer, 2007, *American Scientist*). Ranking groups of very different sizes by their rate, without a funnel, rewards and punishes luck.
+
+## Sources, licence and caveats
+
+- **Data:** synthetic, made by `python/seed_sim.py` (seed 2026): 6 packet sizes × 2,000 packets = `r num(nrow(packets))` packets. No licence needed; code MIT.
+- **Assumptions:**
+    - Every seed has the same 80% chance, and seeds grow independently. Real seeds in one packet share storage, age and handling, so real packets would vary *more* than this (statisticians call it overdispersion). Treat the funnel as the minimum spread you should expect.
+    - The 80% claim is assumed to be true. The simulation shows what honest packets do; it can't test a real supplier.
+- **Sources:**
+    - Spiegelhalter, D. J. (2005). Funnel plots for comparing institutional performance. *Statistics in Medicine*, 24(8), 1185–1202.
+    - Tversky, A. and Kahneman, D. (1971). Belief in the law of small numbers. *Psychological Bulletin*, 76(2), 105–110.
+    - Wainer, H. (2007). The most dangerous equation. *American Scientist*, 95, 249–256.
+- **Synthetic?** Yes.
+
+<!-- MAP CHECKLIST (not shown on the page):
+     vault/<same folder as f1-pole-position.md>/seed-simulator.md exists with type: exhibit, and links to
+     concept [[law-of-large-numbers]], technique [[monte-carlo-simulation]], bias [[law-of-small-numbers]].
+     Then run: uv run python python/build_graph.py vault data/graph/graph.json -->
