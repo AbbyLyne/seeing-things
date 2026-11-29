@@ -1,5 +1,89 @@
 [
   {
+    "objectID": "stories/seed-simulator.html",
+    "href": "stories/seed-simulator.html",
+    "title": "Small packets swing wildly; big ones keep their promise",
+    "section": "",
+    "text": "Synthetic data. Every number on this page comes from simulated seed packets, not real ones. That’s the point: we know the truth (every packet is an honest 80%), so any gap you see is pure chance.\nA seed packet promises that 80% of its seeds will grow. You plant 10 and only 6 come up. Was the packet lying? Usually not. Small samples swing much further than our gut expects, and the smaller the sample, the wilder the swing."
+  },
+  {
+    "objectID": "stories/seed-simulator.html#double-take-guess-first",
+    "href": "stories/seed-simulator.html#double-take-guess-first",
+    "title": "Small packets swing wildly; big ones keep their promise",
+    "section": "Double Take: guess first",
+    "text": "Double Take: guess first\nBefore you scroll: imagine a packet where every seed has exactly an 80% chance of growing, and nothing else (age, weather, your planting) makes any difference. You plant 10. How often would 6 or fewer grow, by pure chance alone? Pick a number: 1%, 5%, 12% or 25%? Write it down.\n\n\n\n\n\n\nTipTake a second look\n\n\n\n\n\nIn 2,000 simulated 10-seed packets, 12% grew 6 or fewer. That’s about one honest packet in 9. A single disappointing small packet is weak evidence that anything is wrong.\nMy guess before running the simulation was 15%: in this simple model, with nothing else affecting the seeds, most packets should land near 8 of 10. With real-world factors (shelf life, temperature, how I grow them) I’d have guessed 20–30%, and that instinct is right: real packets swing more than this simulation does (see Assumptions, below)."
+  },
+  {
+    "objectID": "stories/seed-simulator.html#the-picture",
+    "href": "stories/seed-simulator.html#the-picture",
+    "title": "Small packets swing wildly; big ones keep their promise",
+    "section": "The picture",
+    "text": "The picture\n\n\n\n\n\n\n\n\nFigure 1: Each blue dot is one simulated packet. The grey funnel shows where 95% of honest packets should land; the orange bars show where the middle 95% of simulated packets actually landed.\n\n\n\n\n\nTake a second look: the funnel is wide on the left and narrow on the right. A 5-seed packet can come in anywhere from 40% to 100% and still be honest. A 500-seed packet almost never strays outside 76% to 83%. Nothing about the seeds changed; only the packet size.\n\n\nPython: simulateSQL: shape the dataR: summarise and draw\n\n\n# ---- Settings: all assumptions in one place, so the page can quote them ----\nSEED = 2026                        # fixed seed = the same \"random\" draws every run\nP_GERMINATE = 0.8                  # the packet's claim (an assumption not real data)\nPACKET_SIZES = [5, 10, 20, 50, 100, 500]\nN_PACKETS = 2000                   # simulated packets per size\nOUT = Path(\"data/raw/sim/seed_germination.parquet\")\n\nrng = np.random.default_rng(SEED)  # the random number generator\n\n# ---- Simulate: one row per packet ----\npieces = []                        # collect one small table per size\nfor n in PACKET_SIZES:\n    # binomial(n, p, size): plant n seeds, each grows with probability p,\n    # count how many grew: do that for N_PACKETS packets at once\n    germinated = rng.binomial(n, P_GERMINATE, size=N_PACKETS)\n    pieces.append(pd.DataFrame({\n        \"packet_size\": n,                            # one value, repeated down the column\n        \"packet_id\": np.arange(1, N_PACKETS + 1),   # 1, 2, ... 2000\n        \"germinated\": germinated, \n    }))\n\nsim = pd.concat(pieces, ignore_index=True)           # stack them, like SQL UNION ALL\nsim[\"prop_germinated\"] = sim[\"germinated\"] / sim[\"packet_size\"]\n\n# ---- Checks: stop loudly if something is off (like stopifnot() in R) ----\nassert len(sim) == len(PACKET_SIZES) * N_PACKETS\nassert sim[\"germinated\"].between(0, sim[\"packet_size\"]).all()\n\nWhat to notice: the fixed seed (default_rng(2026)), so every run gives the same packets; rng.binomial(), which plants a whole batch of packets in one line; and the assert checks, which stop the script if a count is impossible.\n\n\n-- seed_germination_packets: Exhibit 2 story table. One row per simulated packet.\n-- SYNTHETIC. Parquet on DuckDB for R; a table on other warehouses.\n\n-- Config notes (kept out here because SQL comments can't go inside the braces):\n--   materialized: on DuckDB, write a Parquet file that R reads directly;\n--                 on Fabric/Snowflake (February), build an ordinary table. No forked SQL.\n--   location:     relative to where dbt runs (the dbt\\ folder), like the profile's db path.\n\n{{ config(\n    materialized = ('external' if target.type == 'duckdb' else 'table'),\n    location = '../data/processed/seed_germination_packets.parquet'\n) }}\n\nselect\n     packet_key,\n     packet_size,\n     packet_id,\n     seeds_germinated,\n     germination_rate\nfrom {{ ref('stg_sim__seed_germination') }}\nWhat to notice: the staging model recomputes the rate from the counts, casting to DECIMAL first so it divides correctly on every warehouse (on Fabric, 7 / 10 would be 0). The story mart then writes the packets to Parquet for R.\n\n\n# ---- Checks: stop loudly if the data isn't what we expect ----\nstopifnot(nrow(packets) == 12000)                          # 6 sizes x 2,000 packets\nstopifnot(all(count(packets, packet_size)$n == 2000))      # 2,000 of each size\n\n# ---- Summarise each packet size (like GROUP BY packet_size in SQL) ----\nby_size &lt;- packets |&gt;\n  group_by(packet_size) |&gt;\n  summarise(\n    packets = n(),\n    sim_sd  = sd(germination_rate),                # how far a typical packet strays\n    lo95    = quantile(germination_rate, 0.025),   # middle 95% of simulated packets...\n    hi95    = quantile(germination_rate, 0.975),   # ...falls between lo95 and hi95\n    median  = median(germination_rate),\n    .groups = \"drop\"\n  ) |&gt;\n  mutate(theory_sd = sqrt(CLAIM * (1 - CLAIM) / packet_size))   # the square-root rule\n\n# ---- The funnel: where 95% of honest packets should land, from the maths ----\n# qbinom() gives exact binomial limits (seeds are whole numbers, so the edges step).\nfunnel &lt;- tibble(packet_size = c(5, 10, 20, 50, 100, 500)) |&gt;   # the sizes simulated\n  mutate(\n    lower = qbinom(0.025, packet_size, CLAIM) / packet_size,\n    upper = qbinom(0.975, packet_size, CLAIM) / packet_size\n  )\nWhat to notice: group_by() and summarise() work like SQL’s GROUP BY; quantile() finds the middle 95% of simulated packets; and qbinom() draws the funnel straight from the maths, so the chart compares the simulation with theory."
+  },
+  {
+    "objectID": "stories/seed-simulator.html#how-it-works",
+    "href": "stories/seed-simulator.html#how-it-works",
+    "title": "Small packets swing wildly; big ones keep their promise",
+    "section": "How it works",
+    "text": "How it works\nTechnique: a Monte Carlo simulation of a binomial process (family: chance and simulation). Each seed either grows or doesn’t, with the same 80% chance, so the number that grow in a packet follows a binomial distribution. Simulating 2,000 packets at each of six sizes shows the whole range of honest results.\nWhy it fits the variables: the outcome is a count out of a fixed number of tries (seeds grown out of seeds planted), and each try is yes/no. That’s exactly what a binomial describes. A germination rate is just the average of a 0 or 1 for each seed.\nThe chart: a funnel plot, the standard way to compare rates from groups of different sizes. Statisticians recommend it for comparing hospitals and schools because it avoids misleading league tables (Spiegelhalter, 2005). Anything inside the funnel is consistent with chance."
+  },
+  {
+    "objectID": "stories/seed-simulator.html#how-big-is-the-effect",
+    "href": "stories/seed-simulator.html#how-big-is-the-effect",
+    "title": "Small packets swing wildly; big ones keep their promise",
+    "section": "How big is the effect?",
+    "text": "How big is the effect?\nThe spread shrinks with the square root of the packet size: 100 times more seeds makes the spread only 10 times smaller. The simulation matches the maths at every size:\n\n\n\n\n\n\n\n\n\n\n\n\nSeeds per packet\nPackets simulated\nTypical stray (simulated)\nTypical stray (maths)\nMiddle 95% of packets\n\n\n\n\n5\n2,000\n18.0%\n17.9%\n40% to 100%\n\n\n10\n2,000\n12.5%\n12.6%\n50% to 100%\n\n\n20\n2,000\n9.0%\n8.9%\n60% to 95%\n\n\n50\n2,000\n5.6%\n5.7%\n68% to 90%\n\n\n100\n2,000\n4.0%\n4.0%\n72% to 87%\n\n\n500\n2,000\n1.8%\n1.8%\n76% to 83%\n\n\n\n\n\n“Typical stray” is the standard deviation: how far a packet’s rate usually sits from 80%. With 2,000 packets per size, the simulated values are themselves precise to within a few tenths of a percentage point, which is why they line up with the maths so closely."
+  },
+  {
+    "objectID": "stories/seed-simulator.html#the-brain-trap-belief-in-the-law-of-small-numbers",
+    "href": "stories/seed-simulator.html#the-brain-trap-belief-in-the-law-of-small-numbers",
+    "title": "Small packets swing wildly; big ones keep their promise",
+    "section": "The brain trap: belief in the law of small numbers",
+    "text": "The brain trap: belief in the law of small numbers\nWe expect a small sample to look like the whole, as if 10 seeds should behave like a million. Tversky and Kahneman named this the “belief in the law of small numbers” (1971, Psychological Bulletin). It makes us read noise as a signal: a “bad batch”, a “lucky streak”, a “brilliant” small school."
+  },
+  {
+    "objectID": "stories/seed-simulator.html#verdict-coincidence",
+    "href": "stories/seed-simulator.html#verdict-coincidence",
+    "title": "Small packets swing wildly; big ones keep their promise",
+    "section": "Verdict: Coincidence",
+    "text": "Verdict: Coincidence\nEvery packet in this simulation is honest, yet small packets regularly look broken. One disappointing small packet is weak evidence of anything. To judge a supplier fairly, you’d plant a lot more seeds, or compare many packets against the funnel."
+  },
+  {
+    "objectID": "stories/seed-simulator.html#echo-why-small-schools-top-and-bottom-the-league-tables",
+    "href": "stories/seed-simulator.html#echo-why-small-schools-top-and-bottom-the-league-tables",
+    "title": "Small packets swing wildly; big ones keep their promise",
+    "section": "Echo: why small schools top (and bottom) the league tables",
+    "text": "Echo: why small schools top (and bottom) the league tables\nThe same shape turns up in education. Small schools appear at the very top of exam league tables, and also at the very bottom, because their results swing more. Howard Wainer called the square-root rule behind it “the most dangerous equation” (Wainer, 2007, American Scientist). Ranking groups of very different sizes by their rate, without a funnel, rewards and punishes luck."
+  },
+  {
+    "objectID": "stories/seed-simulator.html#sources-licence-and-caveats",
+    "href": "stories/seed-simulator.html#sources-licence-and-caveats",
+    "title": "Small packets swing wildly; big ones keep their promise",
+    "section": "Sources, licence and caveats",
+    "text": "Sources, licence and caveats\n\nData: synthetic, made by python/seed_sim.py (seed 2026): 6 packet sizes × 2,000 packets = 12,000 packets. No licence needed; code MIT.\nAssumptions:\n\nEvery seed has the same 80% chance, and seeds grow independently. Real seeds in one packet share storage, age and handling, so real packets would vary more than this (statisticians call it overdispersion). Treat the funnel as the minimum spread you should expect.\nThe 80% claim is assumed to be true. The simulation shows what honest packets do; it can’t test a real supplier.\n\nSources:\n\nSpiegelhalter, D. J. (2005). Funnel plots for comparing institutional performance. Statistics in Medicine, 24(8), 1185–1202.\nTversky, A. and Kahneman, D. (1971). Belief in the law of small numbers. Psychological Bulletin, 76(2), 105–110.\nWainer, H. (2007). The most dangerous equation. American Scientist, 95, 249–256.\n\nSynthetic? Yes."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Seeing Things",
+    "section": "",
+    "text": "Most patterns are mostly noise. Here’s how to tell.\nWe’re brilliant at spotting patterns, and just as good at seeing things that aren’t there. Every exhibit in this museum pairs a real dataset with one clear picture, the statistical technique that tests it, and the brain trap that makes us misread it."
+  },
+  {
+    "objectID": "index.html#the-wings",
+    "href": "index.html#the-wings",
+    "title": "Seeing Things",
+    "section": "The wings",
+    "text": "The wings\n\nThe Cabinet of Coincidences: correlations that look meaningful and aren’t.\nMostly Noise: chance, luck and streaks.\nDecision Corridor: what actually causes what.\nThe Lab: testing ideas properly."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "Seeing Things is a museum of patterns: a collection of short data stories that each ask a simple question, test it honestly, and give a verdict (causal, confounded, coincidence, reverse causation, or inconclusive).\nUnder every chart, the Looking Glass shows the exact SQL, Python and R that built it, so nothing has to be taken on trust.\nIt’s built by Abby Brazell, a data analyst in the Bay of Plenty, Aotearoa New Zealand, as a personal project using openly licensed public data. The code is on GitHub."
+  },
+  {
     "objectID": "stories/f1-pole-position.html",
     "href": "stories/f1-pole-position.html",
     "title": "Starting at the front helps, but the car does much of the work",
@@ -68,26 +152,5 @@
     "title": "Starting at the front helps, but the car does much of the work",
     "section": "Sources and caveats",
     "text": "Sources and caveats\n\nData: Jolpica F1 API, race results 2022–2025, pulled 14–15 Nov 2026. Licence CC BY-NC-SA 4.0; the derived tables and this chart are shared under the same licence. n = 1,609 classified finishes from 1,838 results. Unofficial data; F1 names are trademarks of Formula One Licensing B.V., and this site isn’t affiliated with Formula 1.\nLimitations:\n\n216 results (11.8%) were dropped because the driver wasn’t classified. If front-runners retire at a different rate from back-markers, that tilts the result (survivorship bias). Some late retirements still count as classified.\nThe regression’s intervals are too narrow, because results within a race aren’t independent.\n“Same car” means the same team in the same season; it can’t capture upgrades during a season or the difference between team-mates.\nPositions are bounded at 1 and 20.\n\nSynthetic? No."
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "Seeing Things is a museum of patterns: a collection of short data stories that each ask a simple question, test it honestly, and give a verdict (causal, confounded, coincidence, reverse causation, or inconclusive).\nUnder every chart, the Looking Glass shows the exact SQL, Python and R that built it, so nothing has to be taken on trust.\nIt’s built by Abby Brazell, a data analyst in the Bay of Plenty, Aotearoa New Zealand, as a personal project using openly licensed public data. The code is on GitHub."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Seeing Things",
-    "section": "",
-    "text": "Most patterns are mostly noise. Here’s how to tell.\nWe’re brilliant at spotting patterns, and just as good at seeing things that aren’t there. Every exhibit in this museum pairs a real dataset with one clear picture, the statistical technique that tests it, and the brain trap that makes us misread it."
-  },
-  {
-    "objectID": "index.html#the-wings",
-    "href": "index.html#the-wings",
-    "title": "Seeing Things",
-    "section": "The wings",
-    "text": "The wings\n\nThe Cabinet of Coincidences: correlations that look meaningful and aren’t.\nMostly Noise: chance, luck and streaks.\nDecision Corridor: what actually causes what.\nThe Lab: testing ideas properly."
   }
 ]
