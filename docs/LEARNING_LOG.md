@@ -38,3 +38,8 @@
 | 29 Nov 2026 | Positron (again) | dbt ran an empty `select` and found 19 tests, not 22 | Files unsaved for the second time (see 19 Nov) | Ctrl+S, then read the `Found` line before anything else; a repeat mistake means the habit isn't there yet |
 | 29 Nov 2026 | Statistics | Read the Double Take question as "6 or more" instead of "6 or fewer" | Skimmed the question | Restate a question in my own words before answering; recorded both guesses openly rather than editing the first |
 | 29 Nov 2026 | dbt | Repeated staging's casts and calculation in the mart, using raw column names | Copied the staging SQL instead of reading from its output | Clean once in staging; downstream models select the clean names. A mart reads staging's columns, not the raw file's |
+| 1 Dec 2026 | R | `margin = (b = 12)` gave a bare number, not a margin | Brackets alone evaluate; no `margin()` call | Style arguments need their constructor: `margin()`, `element_text()`, `rel()` |
+| 1 Dec 2026 | R | `legend_justification` (underscore) in `theme()` | Broke the naming pattern; theme element names use dots | When one name looks different from its neighbours, check it first |
+| 1 Dec 2026 | R | Pasted block with `<name>` placeholder: nothing ran, not even `source()` | R parses a whole submission before running it | Run new code one line at a time; replace placeholders before running |
+| 1 Dec 2026 | R | `object 'f1' not found` when sourcing the plot script | The plot script depends on the model script | Check the exhibit's setup chunk for the order scripts must run in |
+| 1 Dec 2026 | Charts | Read a metro chart "weighted by length" as showing usage | Assumed one measure stood in for another | Read what a chart measures before reading its story |
