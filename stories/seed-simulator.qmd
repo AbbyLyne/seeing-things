@@ -141,6 +141,6 @@ The same shape turns up in education. Small schools appear at the very top of ex
 - **Synthetic?** Yes.
 
 <!-- MAP CHECKLIST (not shown on the page):
-     vault/<same folder as f1-pole-position.md>/seed-simulator.md exists with type: exhibit, and links to
+     vault/exhibit-02-seed-simulator.md (type: exhibit) links to
      concept [[law-of-large-numbers]], technique [[monte-carlo-simulation]], bias [[law-of-small-numbers]].
-     Then run: uv run python python/build_graph.py vault data/graph/graph.json -->
+     After any vault change, run: uv run python python/build_graph.py vault data/graph/graph.json -->
