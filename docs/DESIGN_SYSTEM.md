@@ -39,7 +39,7 @@ Dark text (#222222) on the colour, always with the verdict word.
 ## Wings
 Neutral: wings are shown by name only (The Cabinet of Coincidences, Mostly Noise,
 Decision Corridor, The Lab, The Engine Room). Colour is kept for verdict badges,
-so a colour on the site always means a verdict. Revisit in Phase 3 if wings need
+so a colour on the site always means a verdict. Will revisit in Phase 3 if wings need
 more identity (an icon, not a colour).
 
 ## Fonts
