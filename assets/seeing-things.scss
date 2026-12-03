@@ -1,0 +1,43 @@
+/*-- scss:defaults --*/
+// Tokens: a copy of docs/DESIGN_SYSTEM.md. Change values there first, then here.
+$st-ink:        #222222;
+$st-paper:      #FFFFFF;
+$st-grey:       #6B6B6B;
+$st-grey-light: #BDBDBD;
+$st-blue:       #0072B2;
+$st-vermillion: #D55E00;
+$st-green:      #009E73;
+
+// Verdict badge fills (dark text on every one)
+$st-causal:       #009E73;
+$st-confounded:   #E69F00;
+$st-coincidence:  #56B4E9;
+$st-reverse:      #CC79A7;
+$st-inconclusive: #BDBDBD;
+
+// Point Bootstrap's own variables at our tokens
+$body-bg:    $st-paper;
+$body-color: $st-ink;
+$link-color: $st-blue;   // 5.19:1 on white, passes for text
+$primary:    $st-blue;   // buttons, and probably the navbar: look at it after rendering
+
+// Fonts: uncomment once chosen; the fallbacks keep the site working meanwhile
+// $web-font-path: "https://fonts.googleapis.com/css2?family=...&display=swap";
+// $font-family-sans-serif: "Body Font", system-ui, -apple-system, "Segoe UI", sans-serif;
+// $headings-font-family:   "Heading Font", $font-family-sans-serif;
+
+/*-- scss:rules --*/
+// Verdict badges: colour AND the word, never colour alone
+.verdict {
+  display: inline-block;
+  padding: 0.15em 0.7em;
+  border-radius: 999px;     // pill shape
+  font-size: 0.85em;
+  font-weight: 600;
+  color: $st-ink;
+}
+.verdict-causal       { background: $st-causal; }
+.verdict-confounded   { background: $st-confounded; }
+.verdict-coincidence  { background: $st-coincidence; }
+.verdict-reverse      { background: $st-reverse; }
+.verdict-inconclusive { background: $st-inconclusive; }

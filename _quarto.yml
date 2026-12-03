@@ -11,7 +11,7 @@ execute:
 
 website:
   title: "Seeing Things"
-  site-url: "https://abbylyne.github.io/seeing-things/"   # becomes the name domain in Week 4
+  site-url: "https://abbylyne.github.io/seeing-things/"   # custom domain: open question (tracker)
   open-graph: true                # nice previews when shared on LinkedIn
   navbar:
     left:
@@ -22,7 +22,7 @@ website:
 
 format:
   html:
-    theme: cosmo                  # becomes [cosmo, assets/seeing-things.scss] in Week 5
+    theme: [cosmo, assets/seeing-things.scss]
     css: styles.css
     toc: true
     code-annotations: select
