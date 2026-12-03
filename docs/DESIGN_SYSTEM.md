@@ -46,7 +46,7 @@ more identity (an icon, not a colour).
 - Headings: Anek Latin, bold, normal width (SIL OFL)
 - Body: Anek Latin, regular (if it passes the reading test) / TODO
 - Code: browser default monospace
-- Macron test ("Māori, Tāmaki Makaurau, whānau"), every weight: TODO pass/fail
+- Macron test ("Māori, Tāmaki Makaurau, whānau"): pass at regular, 600 and 700 (Google Fonts preview, 3 Dec 2026)
 - Hosting: Google Fonts for now (mentioned in the privacy note on About); self-host later to avoid sending visitor IPs to Google.
 
 ## Decisions
