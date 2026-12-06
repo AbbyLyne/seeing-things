@@ -12,6 +12,7 @@ set.seed(2026)       # for the random sample of dots drawn on the chart
 
 packets <- read_parquet("data/processed/seed_germination_packets.parquet")
 
+# start snippet looking-glass
 # ---- Checks: stop loudly if the data isn't what we expect ----
 stopifnot(nrow(packets) == 12000)                          # 6 sizes x 2,000 packets
 stopifnot(all(count(packets, packet_size)$n == 2000))      # 2,000 of each size
@@ -36,6 +37,7 @@ funnel <- tibble(packet_size = c(5, 10, 20, 50, 100, 500)) |>   # the sizes simu
     lower = qbinom(0.025, packet_size, CLAIM) / packet_size,
     upper = qbinom(0.975, packet_size, CLAIM) / packet_size
   )
+# end snippet looking-glass
 
 # ---- 150 random packets per size, so the dots don't hide each other ----
 dots <- packets |>

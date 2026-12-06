@@ -11,6 +11,7 @@ import fastf1
 import pandas as pd
 from fastf1.ergast import Ergast
 
+# start snippet looking-glass
 # Settings defined here, at the top, so everything below can use them
 SEASONS = [2022, 2023, 2024, 2025]
 CACHE_DIR = Path("data/raw/fastf1_cache")
@@ -41,6 +42,7 @@ def main() -> None:
             race["season"] = season                             # label all rows in season
             race["round"] = int(rnd)                            # and its rounds
             frames.append(race)
+# end snippet looking-glass
         
         print(f"{season}: {len(schedule)} races on the calendar")
 

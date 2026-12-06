@@ -68,7 +68,7 @@ hero
 ::: {.panel-tabset}
 ## Python: simulate
 
-```{.python include="../python/seed_sim.py" start-line=10 end-line=37}
+```{.python include="../python/seed_sim.py" snippet="looking-glass"}
 ```
 
 What to notice: the fixed seed (`default_rng(2026)`), so every run gives the same packets; `rng.binomial()`, which plants a whole batch of packets in one line; and the `assert` checks, which stop the script if a count is impossible.
@@ -82,7 +82,7 @@ What to notice: the staging model recomputes the rate from the counts, casting t
 
 ## R: summarise and draw
 
-```{.r include="../r/seed_sim_plot.R" start-line=15 end-line=38}
+```{.r include="../r/seed_sim_plot.R" snippet="looking-glass"}
 ```
 
 What to notice: `group_by()` and `summarise()` work like SQL's `GROUP BY`; `quantile()` finds the middle 95% of simulated packets; and `qbinom()` draws the funnel straight from the maths, so the chart compares the simulation with theory.

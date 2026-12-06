@@ -100,14 +100,14 @@ What to notice: the two `where` filters (pit-lane starts and non-finishers leave
 
 ## Python: ingest
 
-```{.python include="../python/f1_ingest.py" start-line=1 end-line=40}
+```{.python include="../python/f1_ingest.py" snippet="looking-glass"}
 ```
 
 What to notice: results are cached and requests are throttled to one a second, so the API is never hammered and a re-run resumes instead of starting again.
 
 ## R: test
 
-```{.r include="../r/f1_pole_model.R" start-line=1 end-line=40}
+```{.r include="../r/f1_pole_model.R" snippet="looking-glass"}
 ```
 
 What to notice: the bootstrap resamples whole races, not rows, because drivers in the same race affect each other; the second model adds each team's car for each season, so it compares team-mates.

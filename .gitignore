@@ -47,3 +47,5 @@ python/explore_*.py
 
 # practice queries, kept local
 dbt/analyses/scratch*.sql
+# Quarto/knitr leftovers from interrupted renders
+*.knit.md

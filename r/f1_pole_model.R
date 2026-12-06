@@ -30,6 +30,7 @@ spearman <- cor.test(
 spearman                 # rho is the effect size; the p-value is close to useless here (as below)
 # rho: Rank correlation coefficient (-1 to 1) measuring how closely two rankings align
 
+# start snippet looking-glass
 # ---- 3. Bootstrap 95% interval for rho, resampling whole races ---------------------------------------------------------
 races <- f1 |> distinct(season, round)     # one row per race
 nrow(races)
@@ -60,6 +61,7 @@ m_team <- lm(finish_position ~ grid + team_season, data = f1) # m_team, same mod
 # pull out just the grid coefficient, with a 95% confidence interval
 tidy(m_grid, conf.int = TRUE) |> filter(term == "grid")
 tidy(m_team, conf.int = TRUE) |> filter(term == "grid")
+# end snippet looking-glass
 
 # R²: the share of the variation in finishing position each model explains.
 glance(m_grid)$r.squared

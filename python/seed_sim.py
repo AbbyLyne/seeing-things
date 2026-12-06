@@ -7,6 +7,7 @@ import numpy as np                 # fast maths and random numbers
 import pandas as pd                # tables (DataFrames), like a SQL table result set
 from pathlib import Path           # file paths that work on Windows and Mac
 
+# start snippet looking-glass
 # ---- Settings: all assumptions in one place, so the page can quote them ----
 SEED = 2026                        # fixed seed = the same "random" draws every run
 P_GERMINATE = 0.8                  # the packet's claim (an assumption not real data)
@@ -34,6 +35,7 @@ sim["prop_germinated"] = sim["germinated"] / sim["packet_size"]
 # ---- Checks: stop loudly if something is off (like stopifnot() in R) ----
 assert len(sim) == len(PACKET_SIZES) * N_PACKETS
 assert sim["germinated"].between(0, sim["packet_size"]).all()
+# end snippet looking-glass
 
 # ---- Compare the simulation with maths ----
 # Theory: the spread (standard deviation) of a proportion is sqrt(p(1-p)/n).
