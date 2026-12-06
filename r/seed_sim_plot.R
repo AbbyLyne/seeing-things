@@ -6,6 +6,7 @@
 
 library(tidyverse)   # dplyr for summaries, ggplot2 for the chart
 library(arrow)       # read_parquet()
+source("r/theme_seeingthings.R")   # house style: theme_seeingthings() and the st colour tokens
 
 CLAIM <- 0.8         # the packet's promise; must match P_GERMINATE in python/seed_sim.py
 set.seed(2026)       # for the random sample of dots drawn on the chart
@@ -52,30 +53,29 @@ share_6 <- mean(packets$germination_rate[packets$packet_size == 10] <= 0.6)
 
 hero_title    <- "Small packets swing wildly; big ones keep their promise"
 hero_subtitle <- sprintf(
-  "Every packet was an honest 80%%. The middle 95%% of 5-seed packets landed\nbetween %.0f%% and %.0f%%; for 500-seed packets, between %.0f%% and %.0f%%.",
+    "Every packet was an honest 80%%. The middle 95%% of 5-seed packets landed<br>between %.0f%% and %.0f%%; for 500-seed packets, between %.0f%% and %.0f%%.",
   100 * small$lo95, 100 * small$hi95, 100 * big$lo95, 100 * big$hi95)
 
 # ---- The chart, in layers (read top to bottom like a recipe) ----
-hero <- ggplot() +
+seed_hero <- ggplot() +
   geom_ribbon(data = funnel, aes(x = packet_size, ymin = lower, ymax = upper),
-              fill = "grey88") +                                     # the funnel
-  geom_hline(yintercept = CLAIM, linetype = "dashed", colour = "grey35") +   # the claim
+              fill = "grey92", colour = st$grey, linewidth = 0.3) +        # the funnel: light fill, visible edges
+  geom_hline(yintercept = CLAIM, linetype = "dashed", colour = st$ink) +   # the claim
   geom_jitter(data = dots, aes(x = packet_size, y = germination_rate),
               width = 0.03, height = 0.004, alpha = 0.25,
-              colour = "#0072B2", size = 1) +                        # simulated packets
+              colour = st$blue, size = 1) +                                # simulated packets (context)
   geom_linerange(data = by_size, aes(x = packet_size, ymin = lo95, ymax = hi95),
-                 linewidth = 1.2, colour = "#D55E00") +              # middle 95% per size
+                 linewidth = 1.2, colour = st$vermillion) +                # middle 95% per size (3.87:1)
   scale_x_log10(breaks = c(5, 10, 20, 50, 100, 500)) +
   scale_y_continuous(labels = scales::percent) +
-  coord_cartesian(ylim = c(0, 1)) +          # zoom, don't drop dots jittered past 0% or 100%
+  coord_cartesian(ylim = c(0, 1)) +                                        # zoom, don't drop dots jittered past 0% or 100%
   labs(title = hero_title, subtitle = hero_subtitle,
        x = "Seeds in the packet (log scale)", y = "Share of seeds that grew",
-       caption = "Synthetic data: 2,000 simulated packets per size, 150 shown as dots. Grey funnel: where 95% of honest packets\nshould land (exact binomial limits). Orange bars: where the middle 95% of simulated packets actually landed.") +
-  theme_minimal(base_size = 12) +
-  theme(plot.title.position = "plot", plot.caption = element_text(hjust = 0))
+       caption = "Synthetic data: 2,000 simulated packets per size, 150 shown as dots. Grey funnel: where 95% of honest packets should land (exact binomial limits). Orange bars: where the middle 95% of simulated packets actually landed.") +
+  theme_seeingthings()
 
 # ---- 4. Save a PNG for listing cards and LinkedIn previews ---------------------------------------------------------
-ggsave("stories/images/seed-sim-hero.png", hero, width = 8, height = 5, dpi = 200, bg = "white")
+ggsave("stories/images/seed-sim-hero.png", seed_hero, width = 8, height = 5, dpi = 200, bg = "white")
 
 alt_text <- sprintf(
   "Funnel chart. Horizontal axis: seeds per packet, 5 to 500, on a log scale. Vertical axis: share of seeds that grew. A dashed line marks the packet's 80%% claim, and a grey funnel, wide on the left and narrow on the right, shows where 95%% of honest packets should land. Dots for simulated packets fill the funnel: the middle 95%% of 5-seed packets ranged from %.0f%% to %.0f%%, and of 500-seed packets from %.0f%% to %.0f%%.",

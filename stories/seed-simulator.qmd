@@ -24,7 +24,7 @@ execute:
 # Paths are from the repo root because _quarto.yml sets execute-dir: project.
 library(tidyverse); library(arrow)
 
-source("r/seed_sim_plot.R")   # packets, by_size, funnel, share_6, small, big, hero, alt_text
+source("r/seed_sim_plot.R")   # packets, by_size, funnel, share_6, small, big, seed_hero, alt_text
 
 # Short helpers for numbers quoted in the text
 pct <- function(x, digits = 0) paste0(formatC(100 * unname(x), format = "f", digits = digits), "%")
@@ -59,7 +59,7 @@ My guess before running the simulation was 15%: in this simple model, with nothi
 #| fig-height: 5.5
 #| fig-cap: "Each blue dot is one simulated packet. The grey funnel shows where 95% of honest packets should land; the orange bars show where the middle 95% of simulated packets actually landed."
 #| fig-alt: !expr alt_text
-hero
+seed_hero
 ```
 
 **Take a second look:** the funnel is wide on the left and narrow on the right. A 5-seed packet can come in anywhere from `r pct(small$lo95)` to `r pct(small$hi95)` and still be honest. A 500-seed packet almost never strays outside `r pct(big$lo95)` to `r pct(big$hi95)`. Nothing about the seeds changed; only the packet size.
