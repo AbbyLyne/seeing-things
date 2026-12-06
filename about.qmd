@@ -8,3 +8,11 @@ toc: false
 Under every chart, the Looking Glass shows the exact SQL, Python and R that built it, so nothing has to be taken on trust.
 
 It's built by **Abby Brazell**, a data analyst in the Bay of Plenty, Aotearoa New Zealand, as a personal project using openly licensed public data. The code is on [GitHub](https://github.com/AbbyLyne/seeing-things).
+
+## Privacy
+
+Seeing Things doesn't use cookies or advertising trackers.
+
+- **Visitor counts:** [GoatCounter](https://www.goatcounter.com) counts page views without cookies or personal data. It records which pages are visited, the site you came from, and general details such as your browser, screen size and approximate location, but it never stores your IP address ([GoatCounter's privacy policy](https://www.goatcounter.com/privacy)).
+- **Fonts:** text uses Anek Latin from Google Fonts, so your browser sends your IP address to Google when a page loads. I plan to host the fonts myself later.
+- **Hosting:** the site runs on GitHub Pages, which logs visitors' IP addresses for security purposes ([GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)).

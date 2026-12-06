@@ -30,6 +30,7 @@ format:
   html:
     theme: [cosmo, assets/seeing-things.scss]
     css: styles.css
+    include-in-header: _goatcounter.html
     toc: true
     code-annotations: select
     fig-responsive: true
