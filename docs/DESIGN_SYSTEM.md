@@ -1,4 +1,4 @@
-# Seeing Things design system (v1, 3 Dec 2026)
+# Seeing Things design system (v1, 3 Dec 2026; updated 6 Dec 2026)
 
 One set of tokens for the site (SCSS), R charts (`theme_seeingthings()`) and later Power BI.
 Change a value here first, then in `assets/seeing-things.scss` and `r/theme_seeingthings.R`.
@@ -9,7 +9,7 @@ Change a value here first, then in `assets/seeing-things.scss` and `r/theme_seei
 3. Round the numbers shown on charts; exact values go in tables or the Looking Glass.
 4. Small multiples beat one crowded chart.
 5. The title states the finding, or asks the question the chart answers.
-6. Long text is wrapped where it's written. TODO: how (your call in Decisions)
+6. Long text wraps automatically: subtitles and captions use ggtext's textbox in the house theme (see Decisions).
 
 ## Colour tokens
 Contrast is the WCAG ratio against white (#FFFFFF), or against the badge text where stated.
@@ -24,6 +24,10 @@ Text needs 4.5 or more; chart marks and other graphics need 3.0 or more.
 | blue | #0072B2 | Chart highlight 1, links | 5.19 on white |
 | vermillion | #D55E00 | Chart highlight 2 | 3.87 on white; never under text |
 | green | #009E73 | Chart highlight 3 | 3.42 on white |
+
+
+**See-through marks:** blue at 70% opacity blends to #4D9CC9 on white, 3.04:1, the lightest
+it can go and still carry meaning (60% gives 2.55 and fails). Lighter is fine only for context marks.
 
 ## Verdict badges
 Dark text (#222222) on the colour, always with the verdict word.
@@ -43,10 +47,10 @@ so a colour on the site always means a verdict. Will revisit in Phase 3 if wings
 more identity (an icon, not a colour).
 
 ## Fonts
-- Headings: Anek Latin, bold, normal width (SIL OFL)
-- Body: Anek Latin, regular (if it passes the reading test) / TODO
-- Code: browser default monospace
-- Macron test ("Māori, Tāmaki Makaurau, whānau, Hello, Family"): pass at regular, 600 and 700 (Google Fonts preview, 3 Dec 2026)
+- Headings: Anek Latin, 700 (inherits the body font; normal width) (SIL OFL)
+- Body: Anek Latin, 400 (passed reading test on the live site, 6 Dec 2026)
+- Badges: Anek Latin, 600
+- Weights loaded: 400, 600, 700 (one Google Fonts request)
 - Hosting: Google Fonts for now (mentioned in the privacy note on About); self-host later to avoid sending visitor IPs to Google.
 
 ## Decisions
