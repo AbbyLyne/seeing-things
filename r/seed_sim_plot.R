@@ -66,17 +66,29 @@ seed_hero <- ggplot() +
               colour = st$blue, size = 1) +                                # simulated packets (context)
   geom_linerange(data = by_size, aes(x = packet_size, ymin = lo95, ymax = hi95),
                  linewidth = 1.2, colour = st$vermillion) +                # middle 95% per size (3.87:1)
+  annotate("text", x = 30, y = 0.83, label = "Claimed: 80%",
+           hjust = 0.5, size = 3.5, colour = st$ink) +                      # in the gap between 20 and 50
+  # key for the funnel: a small grey swatch, then dark text
+  annotate("rect", xmin = 80, xmax = 92, ymin = 0.565, ymax = 0.635,
+           fill = "grey92", colour = st$grey, linewidth = 0.3) +
+  annotate("text", x = 100, y = 0.60, hjust = 0, size = 3.2, colour = st$ink,
+           label = "Grey funnel: where 95% of\nhonest packets should land") +
+  # key for the bars: a short vermillion bar, then dark text (vermillion text fails 4.5:1)
+  annotate("segment", x = 86, xend = 86, y = 0.41, yend = 0.49,
+           colour = st$vermillion, linewidth = 1.2) +
+  annotate("text", x = 100, y = 0.45, hjust = 0, size = 3.2, colour = st$ink,
+           label = "Orange bars: middle 95% of\nsimulated packets") +
   scale_x_log10(breaks = c(5, 10, 20, 50, 100, 500)) +
   scale_y_continuous(labels = scales::percent) +
   coord_cartesian(ylim = c(0, 1)) +                                        # zoom, don't drop dots jittered past 0% or 100%
   labs(title = hero_title, subtitle = hero_subtitle,
        x = "Seeds in the packet (log scale)", y = "Share of seeds that grew",
-       caption = "Synthetic data: 2,000 simulated packets per size, 150 shown as dots. Grey funnel: where 95% of honest packets should land (exact binomial limits). Orange bars: where the middle 95% of simulated packets actually landed.") +
+       caption = "Synthetic data: 2,000 simulated packets per size, 150 shown as dots.") +
   theme_seeingthings()
 
 # ---- 4. Save a PNG for listing cards and LinkedIn previews ---------------------------------------------------------
 ggsave("stories/images/seed-sim-hero.png", seed_hero, width = 8, height = 5, dpi = 200, bg = "white")
 
 alt_text <- sprintf(
-  "Funnel chart. Horizontal axis: seeds per packet, 5 to 500, on a log scale. Vertical axis: share of seeds that grew. A dashed line marks the packet's 80%% claim, and a grey funnel, wide on the left and narrow on the right, shows where 95%% of honest packets should land. Dots for simulated packets fill the funnel: the middle 95%% of 5-seed packets ranged from %.0f%% to %.0f%%, and of 500-seed packets from %.0f%% to %.0f%%.",
+   "Funnel chart. Horizontal axis: seeds per packet, 5 to 500, on a log scale. Vertical axis: share of seeds that grew. A dashed line marks the packet's 80%% claim, and a grey funnel, wide on the left and narrow on the right, shows where 95%% of honest packets should land. Orange bars mark where the middle 95%% of simulated packets actually landed, and they match the funnel closely. Dots for simulated packets fill the funnel: the middle 95%% of 5-seed packets ranged from %.0f%% to %.0f%%, and of 500-seed packets from %.0f%% to %.0f%%.",
   100 * small$lo95, 100 * small$hi95, 100 * big$lo95, 100 * big$hi95)

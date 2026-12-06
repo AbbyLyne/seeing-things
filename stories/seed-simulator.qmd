@@ -57,7 +57,7 @@ My guess before running the simulation was 15%: in this simple model, with nothi
 #| label: fig-hero
 #| fig-width: 8
 #| fig-height: 5.5
-#| fig-cap: "Each blue dot is one simulated packet. The grey funnel shows where 95% of honest packets should land; the orange bars show where the middle 95% of simulated packets actually landed."
+#| fig-cap: "Each blue dot is one simulated packet."
 #| fig-alt: !expr alt_text
 seed_hero
 ```
