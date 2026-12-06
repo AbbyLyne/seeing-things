@@ -25,7 +25,7 @@ execute:
 library(tidyverse); library(arrow); library(broom)
 
 source("r/f1_pole_model.R")   # the analysis: f1, races, rhos, m_grid, m_team
-source("r/f1_pole_plot.R")    # the hero chart: by_grid, rho, drop_pct, hero
+source("r/f1_pole_plot.R")    # the hero chart: by_grid, rho, drop_pct, f1_hero
 
 # Counts before the mart's filters, from the raw file.
 # Check figures (vault, 17 Nov): 1,838 results, 15 pit-lane starts, 216 not classified.
@@ -82,7 +82,7 @@ On a scale from 0 (no link) to 1 (everyone finishes exactly where they started),
 #| fig-height: 5.5
 #| fig-cap: "Each dot is the typical (median) finish for drivers starting in that grid slot; the bar shows where the middle half of them finished."
 #| fig-alt: !expr alt_text
-hero
+f1_hero
 ```
 
 **Take a second look:** Look at the right-hand side of the chart: drivers who start 15th or further back usually finish a few places *higher* than they started. Part of that gain is free: when cars ahead retire, everyone behind them moves up a place.

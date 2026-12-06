@@ -4,6 +4,7 @@
 # Run r/f1_pole_model.R first: this script uses f1, m_grid and m_team that are generated from it.
 
 library(tidyverse)
+source("r/theme_seeingthings.R")   # house style: theme_seeingthings() and the st colour tokens
 
  # ---- 1. Summarise each grid slot (SQL's GROUP BY, in dplyr) ---------------------------------------------------------
 by_grid <- f1 |>
@@ -23,44 +24,38 @@ drop_pct <- (coef(m_grid)["grid"] - coef(m_team)["grid"])/ coef(m_grid)["grid"] 
 
 hero_title    <- "Start further back, finish further back"
 hero_subtitle <- sprintf(
-  "Grid and finishing order agree strongly (rank correlation %.2f).\nComparing team-mates in the same car, grid's effect is %.0f%% smaller: much of it is the car.",
+   "Grid and finishing order agree strongly (rank correlation %.2f).<br>Comparing team-mates in the same car, grid's effect is %.0f%% smaller: much of it is the car.",
   rho, drop_pct)
 
 # ---- 3. The chart, one layer at a time ---------------------------------------------------------
 diagonal <- tibble(grid = c(1,20), finish = c(1,20))      # the "finish where you start" line
 
-hero <- ggplot(by_grid, aes(x = grid)) +
+f1_hero <- ggplot(by_grid, aes(x = grid)) +
   # reference line: drawn from data points, so it stays correct with the reversed axis
   geom_line(data = diagonal, aes(y = finish),
-            linetype = "dashed", colour = "grey60", linewidth = 0.5) +
-  annotate("text", x = 19.5, y = 19.8, label = "Finish where you start",
-           colour = "#52514e", size = 3.5, hjust = 1) +
-  # middle half of finishes for each slot
+            linetype = "dashed", colour = st$grey, linewidth = 0.5) +
+  annotate("text", x = 18.8, y = 19.9, label = "Finish where you start",
+           colour = st$grey, size = 3.5, hjust = 1) +
+  # middle half of finishes for each slot: 70% blue = 3.04:1 on white, the lightest that still passes
   geom_linerange(aes(ymin = q25, ymax = q75),
-                 colour = "#2a78d6", alpha = 0.35, linewidth = 1.6) +
-  # the typical finish for each slot
-  geom_point(aes(y = median_finish), colour = "#2a78d6", size = 2.6) +
+                 colour = st$blue, alpha = 0.7, linewidth = 1.6) +
+  # the typical finish for each slot: solid blue with a white ring, so it stands out from its bar
+  geom_point(aes(y = median_finish), shape = 21, fill = st$blue,
+             colour = "white", stroke = 0.8, size = 2.8) +
   scale_x_continuous(breaks = c(1, 5, 10, 15, 20)) +
   scale_y_reverse(breaks = c(1, 5, 10, 15, 20)) +         # 1st at the top
-labs(
-  title    = hero_title,
-  subtitle = hero_subtitle,
-  x        = "Start grid position",
-  y        = "Finishing position",
-  caption  = sprintf(
-      "Dots: median finish. Bars: middle half of finishes (25th to 75th percentile).\n%s classified finishes, 2022–2025. Data: Jolpica F1 API, CC BY-NC-SA 4.0.",
+  labs(
+    title    = hero_title,
+    subtitle = hero_subtitle,
+    x        = "Start grid position",
+    y        = "Finishing position",
+    caption  = sprintf(
+      "Dots: median finish. Bars: middle half of finishes (25th to 75th percentile).<br>%s classified finishes, 2022–2025. Data: Jolpica F1 API, CC BY-NC-SA 4.0.",
       format(nrow(f1), big.mark = ","))
   ) +
-  theme_minimal(base_size = 12) +
-  theme(
-    plot.title.position = "plot",                         # title aligns with the chart's left edge
-    plot.title          = element_text(face = "bold"),
-    plot.subtitle       = element_text(colour = "#52514e"),
-    plot.caption        = element_text(colour = "#52514e", hjust = 0),
-    panel.grid.minor    = element_blank()                 # fewer lines, quieter background
-  )
+  theme_seeingthings()
 
-hero                                                      # draws it in the Plots pane
+f1_hero                                                   # draws it in the Plots pane
 
 # ---- 4. Save a PNG for listing cards and LinkedIn previews ---------------------------------------------------------
-ggsave("stories/images/f1-pole-hero.png", hero, width = 8, height = 5, dpi = 200, bg = "white")
+ggsave("stories/images/f1-pole-hero.png", f1_hero, width = 8, height = 5, dpi = 200, bg = "white")
