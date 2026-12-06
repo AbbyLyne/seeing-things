@@ -1,0 +1,6 @@
+# Line endings: store and check out text files as LF everywhere (stops Obsidian/Windows noise)
+* text=auto eol=lf
+*.png     binary
+*.parquet binary
+*.duckdb  binary
+*.pbix    binary
