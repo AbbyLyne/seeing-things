@@ -1,0 +1,15 @@
+---
+title: "Mostly Noise"
+subtitle: "When chance makes patterns all by itself"
+listing:
+  contents: "../stories/*.qmd"
+  include:
+    wing: "Mostly Noise"
+  type: grid
+  fields: [image, title, subtitle, categories]
+  sort: "date desc"
+---
+
+Small samples swing wildly, streaks happen, and rankings reward luck. These exhibits
+simulate randomness so you can see what pure chance looks like, before you blame a
+bad batch or praise a lucky streak.

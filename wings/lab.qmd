@@ -1,0 +1,16 @@
+---
+title: "The Lab"
+subtitle: "Tests, experiments, and how they go wrong"
+listing:
+  contents: "../stories/*.qmd"
+  include:
+    wing: "The Lab"
+  type: grid
+  fields: [image, title, subtitle, categories]
+  sort: "date desc"
+---
+
+The tools analysts use to check a pattern, run in the open: what each test can tell
+you, what it can't, and the ways it can quietly mislead.
+
+The first exhibit is coming soon.

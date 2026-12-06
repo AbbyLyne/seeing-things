@@ -1,0 +1,15 @@
+---
+title: "Decision Corridor"
+subtitle: "Things that seem to decide what happens next"
+listing:
+  contents: "../stories/*.qmd"
+  include:
+    wing: "Decision Corridor"
+  type: grid
+  fields: [image, title, subtitle, categories]
+  sort: "date desc"
+---
+
+Starting positions, rankings, second seasons: things that look as if they decide the
+outcome. This wing asks how much is really the starting point, and how much is something
+else pulling the strings.

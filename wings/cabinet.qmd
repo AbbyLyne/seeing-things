@@ -1,0 +1,17 @@
+---
+title: "The Cabinet of Coincidences"
+subtitle: "Odd pairs that move together, and why most of them mean nothing"
+listing:
+  contents: "../stories/*.qmd"
+  include:
+    wing: "The Cabinet of Coincidences"
+  type: grid
+  fields: [image, title, subtitle, categories]
+  sort: "date desc"
+---
+
+Scan enough numbers and some will rise and fall together by pure luck. This wing shows
+how to tell a real link from a lucky match, and why testing many things at once makes
+flukes almost certain.
+
+The first exhibit is coming soon.

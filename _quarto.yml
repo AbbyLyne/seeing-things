@@ -17,6 +17,12 @@ website:
     left:
       - href: index.qmd
         text: Entrance
+      - text: Wings
+        menu:
+          - { href: wings/cabinet.qmd,   text: The Cabinet of Coincidences }
+          - { href: wings/noise.qmd,     text: Mostly Noise }
+          - { href: wings/decisions.qmd, text: Decision Corridor }
+          - { href: wings/lab.qmd,       text: The Lab }
       - href: about.qmd
         text: About
 
