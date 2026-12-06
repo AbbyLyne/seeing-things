@@ -1,0 +1,22 @@
+[
+  {
+    "listing": "/wings/noise.html",
+    "items": [
+      "/stories/seed-simulator.html"
+    ]
+  },
+  {
+    "listing": "/wings/decisions.html",
+    "items": [
+      "/stories/f1-pole-position.html"
+    ]
+  },
+  {
+    "listing": "/wings/cabinet.html",
+    "items": []
+  },
+  {
+    "listing": "/wings/lab.html",
+    "items": []
+  }
+]

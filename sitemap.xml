@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://abbylyne.github.io/seeing-things/wings/noise.html</loc>
+    <lastmod>2026-12-06T07:54:49.581Z</lastmod>
+  </url>
+  <url>
+    <loc>https://abbylyne.github.io/seeing-things/wings/decisions.html</loc>
+    <lastmod>2026-12-06T07:55:38.365Z</lastmod>
+  </url>
+  <url>
     <loc>https://abbylyne.github.io/seeing-things/stories/seed-simulator.html</loc>
-    <lastmod>2026-11-29T05:51:43.590Z</lastmod>
+    <lastmod>2026-12-06T06:32:53.426Z</lastmod>
   </url>
   <url>
     <loc>https://abbylyne.github.io/seeing-things/index.html</loc>
@@ -10,10 +18,18 @@
   </url>
   <url>
     <loc>https://abbylyne.github.io/seeing-things/about.html</loc>
-    <lastmod>2026-11-09T08:12:20.778Z</lastmod>
+    <lastmod>2026-12-06T08:13:20.332Z</lastmod>
   </url>
   <url>
     <loc>https://abbylyne.github.io/seeing-things/stories/f1-pole-position.html</loc>
-    <lastmod>2026-11-24T06:00:09.254Z</lastmod>
+    <lastmod>2026-12-06T06:32:21.942Z</lastmod>
+  </url>
+  <url>
+    <loc>https://abbylyne.github.io/seeing-things/wings/cabinet.html</loc>
+    <lastmod>2026-12-06T07:56:14.061Z</lastmod>
+  </url>
+  <url>
+    <loc>https://abbylyne.github.io/seeing-things/wings/lab.html</loc>
+    <lastmod>2026-12-06T07:56:48.990Z</lastmod>
   </url>
 </urlset>

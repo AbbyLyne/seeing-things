@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Abby Brazell">
-<meta name="dcterms.date" content="2026-11-29">
+<meta name="dcterms.date" content="2026-12-06">
 
 <title>Small packets swing wildly; big ones keep their promise – Seeing Things</title>
 <style>
@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-5f2e68d6e27cc9efde67a3130f544f8c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -110,6 +110,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script data-goatcounter="https://seeingthings.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
 
 <link rel="stylesheet" href="../styles.css">
@@ -142,6 +143,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Entrance</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-wings" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Wings</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-wings">    
+        <li>
+    <a class="dropdown-item" href="../wings/cabinet.html">
+ <span class="dropdown-text">The Cabinet of Coincidences</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../wings/noise.html">
+ <span class="dropdown-text">Mostly Noise</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../wings/decisions.html">
+ <span class="dropdown-text">Decision Corridor</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../wings/lab.html">
+ <span class="dropdown-text">The Lab</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../about.html"> 
 <span class="menu-text">About</span></a>
@@ -200,7 +224,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 29, 2026</p>
+      <p class="date">December 6, 2026</p>
     </div>
   </div>
   
@@ -229,7 +253,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-body-container">
-<p><strong>Verdict: Coincidence</strong> · Wing: Mostly Noise · Technique: Monte Carlo simulation of a binomial process, shown as a funnel plot · Brain trap: belief in the law of small numbers</p>
+<p><span class="verdict verdict-coincidence">Coincidence</span> · Wing: Mostly Noise · Technique: Monte Carlo simulation of a binomial process, shown as a funnel plot · Brain trap: belief in the law of small numbers</p>
 </div>
 </div>
 </div>
@@ -258,13 +282,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="the-picture">The picture</h2>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-hero" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Funnel chart. Horizontal axis: seeds per packet, 5 to 500, on a log scale. Vertical axis: share of seeds that grew. A dashed line marks the packet's 80% claim, and a grey funnel, wide on the left and narrow on the right, shows where 95% of honest packets should land. Dots for simulated packets fill the funnel: the middle 95% of 5-seed packets ranged from 40% to 100%, and of 500-seed packets from 76% to 83%.">
+<div id="fig-hero" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Funnel chart. Horizontal axis: seeds per packet, 5 to 500, on a log scale. Vertical axis: share of seeds that grew. A dashed line marks the packet's 80% claim, and a grey funnel, wide on the left and narrow on the right, shows where 95% of honest packets should land. Orange bars mark where the middle 95% of simulated packets actually landed, and they match the funnel closely. Dots for simulated packets fill the funnel: the middle 95% of 5-seed packets ranged from 40% to 100%, and of 500-seed packets from 76% to 83%.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-hero-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="seed-simulator_files/figure-html/fig-hero-1.png" class="img-fluid figure-img" alt="Funnel chart. Horizontal axis: seeds per packet, 5 to 500, on a log scale. Vertical axis: share of seeds that grew. A dashed line marks the packet's 80% claim, and a grey funnel, wide on the left and narrow on the right, shows where 95% of honest packets should land. Dots for simulated packets fill the funnel: the middle 95% of 5-seed packets ranged from 40% to 100%, and of 500-seed packets from 76% to 83%." width="768">
+<img src="seed-simulator_files/figure-html/fig-hero-1.png" class="img-fluid figure-img" alt="Funnel chart. Horizontal axis: seeds per packet, 5 to 500, on a log scale. Vertical axis: share of seeds that grew. A dashed line marks the packet's 80% claim, and a grey funnel, wide on the left and narrow on the right, shows where 95% of honest packets should land. Orange bars mark where the middle 95% of simulated packets actually landed, and they match the funnel closely. Dots for simulated packets fill the funnel: the middle 95% of 5-seed packets ranged from 40% to 100%, and of 500-seed packets from 76% to 83%." width="768">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hero-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Each blue dot is one simulated packet. The grey funnel shows where 95% of honest packets should land; the orange bars show where the middle 95% of simulated packets actually landed.
+Figure&nbsp;1: Each blue dot is one simulated packet.
 </figcaption>
 </figure>
 </div>
@@ -276,34 +300,59 @@ Figure&nbsp;1: Each blue dot is one simulated packet. The grey funnel shows wher
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Python: simulate</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">SQL: shape the data</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">R: summarise and draw</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-startfrom="10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python" style="counter-reset: source-line 9;"><span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Settings: all assumptions in one place, so the page can quote them ----</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>SEED <span class="op">=</span> <span class="dv">2026</span>                        <span class="co"># fixed seed = the same "random" draws every run</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>P_GERMINATE <span class="op">=</span> <span class="fl">0.8</span>                  <span class="co"># the packet's claim (an assumption not real data)</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>PACKET_SIZES <span class="op">=</span> [<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">500</span>]</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>N_PACKETS <span class="op">=</span> <span class="dv">2000</span>                   <span class="co"># simulated packets per size</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>OUT <span class="op">=</span> Path(<span class="st">"data/raw/sim/seed_germination.parquet"</span>)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(SEED)  <span class="co"># the random number generator</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Simulate: one row per packet ----</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>pieces <span class="op">=</span> []                        <span class="co"># collect one small table per size</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> PACKET_SIZES:</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># binomial(n, p, size): plant n seeds, each grows with probability p,</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># count how many grew: do that for N_PACKETS packets at once</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    germinated <span class="op">=</span> rng.binomial(n, P_GERMINATE, size<span class="op">=</span>N_PACKETS)</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    pieces.append(pd.DataFrame({</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        <span class="st">"packet_size"</span>: n,                            <span class="co"># one value, repeated down the column</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">"packet_id"</span>: np.arange(<span class="dv">1</span>, N_PACKETS <span class="op">+</span> <span class="dv">1</span>),   <span class="co"># 1, 2, ... 2000</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        <span class="st">"germinated"</span>: germinated, </span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    }))</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> pd.concat(pieces, ignore_index<span class="op">=</span><span class="va">True</span>)           <span class="co"># stack them, like SQL UNION ALL</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>sim[<span class="st">"prop_germinated"</span>] <span class="op">=</span> sim[<span class="st">"germinated"</span>] <span class="op">/</span> sim[<span class="st">"packet_size"</span>]</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Checks: stop loudly if something is off (like stopifnot() in R) ----</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(sim) <span class="op">==</span> <span class="bu">len</span>(PACKET_SIZES) <span class="op">*</span> N_PACKETS</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sim[<span class="st">"germinated"</span>].between(<span class="dv">0</span>, sim[<span class="st">"packet_size"</span>]).<span class="bu">all</span>()</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-snippet="looking-glass"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># python/seed_sim.py</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Exhibit 2, "Seed probability simulator" (Mostly Noise). SYNTHETIC data.</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Question: if a packet says "80% germinate", how far off can one packet be</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># by pure chance, and how does that depend on how many seeds are in it?</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np                 <span class="co"># fast maths and random numbers</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd                <span class="co"># tables (DataFrames), like a SQL table result set</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path           <span class="co"># file paths that work on Windows and Mac</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># start snippet looking-glass</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Settings: all assumptions in one place, so the page can quote them ----</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>SEED <span class="op">=</span> <span class="dv">2026</span>                        <span class="co"># fixed seed = the same "random" draws every run</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>P_GERMINATE <span class="op">=</span> <span class="fl">0.8</span>                  <span class="co"># the packet's claim (an assumption not real data)</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>PACKET_SIZES <span class="op">=</span> [<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">500</span>]</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>N_PACKETS <span class="op">=</span> <span class="dv">2000</span>                   <span class="co"># simulated packets per size</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>OUT <span class="op">=</span> Path(<span class="st">"data/raw/sim/seed_germination.parquet"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(SEED)  <span class="co"># the random number generator</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Simulate: one row per packet ----</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>pieces <span class="op">=</span> []                        <span class="co"># collect one small table per size</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> PACKET_SIZES:</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># binomial(n, p, size): plant n seeds, each grows with probability p,</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="co"># count how many grew: do that for N_PACKETS packets at once</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    germinated <span class="op">=</span> rng.binomial(n, P_GERMINATE, size<span class="op">=</span>N_PACKETS)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    pieces.append(pd.DataFrame({</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        <span class="st">"packet_size"</span>: n,                            <span class="co"># one value, repeated down the column</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        <span class="st">"packet_id"</span>: np.arange(<span class="dv">1</span>, N_PACKETS <span class="op">+</span> <span class="dv">1</span>),   <span class="co"># 1, 2, ... 2000</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        <span class="st">"germinated"</span>: germinated, </span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    }))</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> pd.concat(pieces, ignore_index<span class="op">=</span><span class="va">True</span>)           <span class="co"># stack them, like SQL UNION ALL</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>sim[<span class="st">"prop_germinated"</span>] <span class="op">=</span> sim[<span class="st">"germinated"</span>] <span class="op">/</span> sim[<span class="st">"packet_size"</span>]</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Checks: stop loudly if something is off (like stopifnot() in R) ----</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">len</span>(sim) <span class="op">==</span> <span class="bu">len</span>(PACKET_SIZES) <span class="op">*</span> N_PACKETS</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> sim[<span class="st">"germinated"</span>].between(<span class="dv">0</span>, sim[<span class="st">"packet_size"</span>]).<span class="bu">all</span>()</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="co"># end snippet looking-glass</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Compare the simulation with maths ----</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="co"># Theory: the spread (standard deviation) of a proportion is sqrt(p(1-p)/n).</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span>  (</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    sim.groupby(<span class="st">"packet_size"</span>)[<span class="st">"prop_germinated"</span>]   <span class="co"># GROUP BY packet_size</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>        .agg(sim_sd<span class="op">=</span><span class="st">"std"</span>, worst<span class="op">=</span><span class="st">"min"</span>)             <span class="co"># two aggregates per group</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>        .reset_index()</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>summary[<span class="st">"theory_sd"</span>] <span class="op">=</span> np.sqrt(P_GERMINATE <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> P_GERMINATE) <span class="op">/</span> summary[<span class="st">"packet_size"</span>])</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(summary.<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Save for dbt (a source) and R (the plot) ----</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>OUT.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)      <span class="co"># make data/raw/sim/ if it's missing, skips if exists</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>sim.to_parquet(OUT, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Wrote </span><span class="sc">{</span><span class="bu">len</span>(sim)<span class="sc">:,}</span><span class="ss"> rows to </span><span class="sc">{</span>OUT<span class="sc">}</span><span class="ss">"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>What to notice: the fixed seed (<code>default_rng(2026)</code>), so every run gives the same packets; <code>rng.binomial()</code>, which plants a whole batch of packets in one line; and the <code>assert</code> checks, which stop the script if a count is impossible.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -330,30 +379,100 @@ Figure&nbsp;1: Each blue dot is one simulated packet. The grey funnel shows wher
 <p>What to notice: the staging model recomputes the rate from the counts, casting to <code>DECIMAL</code> first so it divides correctly on every warehouse (on Fabric, 7 / 10 would be 0). The story mart then writes the packets to Parquet for R.</p>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-startfrom="15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r" style="counter-reset: source-line 14;"><span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Checks: stop loudly if the data isn't what we expect ----</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(packets) <span class="sc">==</span> <span class="dv">12000</span>)                          <span class="co"># 6 sizes x 2,000 packets</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">count</span>(packets, packet_size)<span class="sc">$</span>n <span class="sc">==</span> <span class="dv">2000</span>))      <span class="co"># 2,000 of each size</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Summarise each packet size (like GROUP BY packet_size in SQL) ----</span></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>by_size <span class="ot">&lt;-</span> packets <span class="sc">|&gt;</span></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(packet_size) <span class="sc">|&gt;</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">packets =</span> <span class="fu">n</span>(),</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">sim_sd  =</span> <span class="fu">sd</span>(germination_rate),                <span class="co"># how far a typical packet strays</span></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">lo95    =</span> <span class="fu">quantile</span>(germination_rate, <span class="fl">0.025</span>),   <span class="co"># middle 95% of simulated packets...</span></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">hi95    =</span> <span class="fu">quantile</span>(germination_rate, <span class="fl">0.975</span>),   <span class="co"># ...falls between lo95 and hi95</span></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">median  =</span> <span class="fu">median</span>(germination_rate),</span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">theory_sd =</span> <span class="fu">sqrt</span>(CLAIM <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> CLAIM) <span class="sc">/</span> packet_size))   <span class="co"># the square-root rule</span></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- The funnel: where 95% of honest packets should land, from the maths ----</span></span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="co"># qbinom() gives exact binomial limits (seeds are whole numbers, so the edges step).</span></span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>funnel <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">packet_size =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">500</span>)) <span class="sc">|&gt;</span>   <span class="co"># the sizes simulated</span></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">lower =</span> <span class="fu">qbinom</span>(<span class="fl">0.025</span>, packet_size, CLAIM) <span class="sc">/</span> packet_size,</span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">upper =</span> <span class="fu">qbinom</span>(<span class="fl">0.975</span>, packet_size, CLAIM) <span class="sc">/</span> packet_size</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-snippet="looking-glass"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># r/seed_sim_plot.R</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Exhibit 2, "Seed probability simulator" (Mostly Noise). SYNTHETIC data.</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Reads the dbt story mart, summarises how far packets stray from the claim</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># at each packet size, and draws a funnel plot (Spiegelhalter, 2005).</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Run from the repo root: source("r/seed_sim_plot.R")</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)   <span class="co"># dplyr for summaries, ggplot2 for the chart</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(arrow)       <span class="co"># read_parquet()</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"r/theme_seeingthings.R"</span>)   <span class="co"># house style: theme_seeingthings() and the st colour tokens</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>CLAIM <span class="ot">&lt;-</span> <span class="fl">0.8</span>         <span class="co"># the packet's promise; must match P_GERMINATE in python/seed_sim.py</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)       <span class="co"># for the random sample of dots drawn on the chart</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>packets <span class="ot">&lt;-</span> <span class="fu">read_parquet</span>(<span class="st">"data/processed/seed_germination_packets.parquet"</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># start snippet looking-glass</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Checks: stop loudly if the data isn't what we expect ----</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(packets) <span class="sc">==</span> <span class="dv">12000</span>)                          <span class="co"># 6 sizes x 2,000 packets</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">count</span>(packets, packet_size)<span class="sc">$</span>n <span class="sc">==</span> <span class="dv">2000</span>))      <span class="co"># 2,000 of each size</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Summarise each packet size (like GROUP BY packet_size in SQL) ----</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>by_size <span class="ot">&lt;-</span> packets <span class="sc">|&gt;</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(packet_size) <span class="sc">|&gt;</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">packets =</span> <span class="fu">n</span>(),</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">sim_sd  =</span> <span class="fu">sd</span>(germination_rate),                <span class="co"># how far a typical packet strays</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">lo95    =</span> <span class="fu">quantile</span>(germination_rate, <span class="fl">0.025</span>),   <span class="co"># middle 95% of simulated packets...</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">hi95    =</span> <span class="fu">quantile</span>(germination_rate, <span class="fl">0.975</span>),   <span class="co"># ...falls between lo95 and hi95</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">median  =</span> <span class="fu">median</span>(germination_rate),</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">theory_sd =</span> <span class="fu">sqrt</span>(CLAIM <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> CLAIM) <span class="sc">/</span> packet_size))   <span class="co"># the square-root rule</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- The funnel: where 95% of honest packets should land, from the maths ----</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="co"># qbinom() gives exact binomial limits (seeds are whole numbers, so the edges step).</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>funnel <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">packet_size =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">500</span>)) <span class="sc">|&gt;</span>   <span class="co"># the sizes simulated</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">lower =</span> <span class="fu">qbinom</span>(<span class="fl">0.025</span>, packet_size, CLAIM) <span class="sc">/</span> packet_size,</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">upper =</span> <span class="fu">qbinom</span>(<span class="fl">0.975</span>, packet_size, CLAIM) <span class="sc">/</span> packet_size</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="co"># end snippet looking-glass</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- 150 random packets per size, so the dots don't hide each other ----</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>dots <span class="ot">&lt;-</span> packets <span class="sc">|&gt;</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(packet_size) <span class="sc">|&gt;</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_sample</span>(<span class="at">n =</span> <span class="dv">150</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- Numbers quoted in the text, titles and alt text ----</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>small   <span class="ot">&lt;-</span> by_size <span class="sc">|&gt;</span> <span class="fu">filter</span>(packet_size <span class="sc">==</span> <span class="dv">5</span>)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>big     <span class="ot">&lt;-</span> by_size <span class="sc">|&gt;</span> <span class="fu">filter</span>(packet_size <span class="sc">==</span> <span class="dv">500</span>)</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>share_6 <span class="ot">&lt;-</span> <span class="fu">mean</span>(packets<span class="sc">$</span>germination_rate[packets<span class="sc">$</span>packet_size <span class="sc">==</span> <span class="dv">10</span>] <span class="sc">&lt;=</span> <span class="fl">0.6</span>)</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>hero_title    <span class="ot">&lt;-</span> <span class="st">"Small packets swing wildly; big ones keep their promise"</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>hero_subtitle <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Every packet was an honest 80%%. The middle 95%% of 5-seed packets landed&lt;br&gt;between %.0f%% and %.0f%%; for 500-seed packets, between %.0f%% and %.0f%%."</span>,</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> small<span class="sc">$</span>lo95, <span class="dv">100</span> <span class="sc">*</span> small<span class="sc">$</span>hi95, <span class="dv">100</span> <span class="sc">*</span> big<span class="sc">$</span>lo95, <span class="dv">100</span> <span class="sc">*</span> big<span class="sc">$</span>hi95)</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- The chart, in layers (read top to bottom like a recipe) ----</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>seed_hero <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ribbon</span>(<span class="at">data =</span> funnel, <span class="fu">aes</span>(<span class="at">x =</span> packet_size, <span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper),</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill =</span> <span class="st">"grey92"</span>, <span class="at">colour =</span> st<span class="sc">$</span>grey, <span class="at">linewidth =</span> <span class="fl">0.3</span>) <span class="sc">+</span>        <span class="co"># the funnel: light fill, visible edges</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> CLAIM, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> st<span class="sc">$</span>ink) <span class="sc">+</span>   <span class="co"># the claim</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">data =</span> dots, <span class="fu">aes</span>(<span class="at">x =</span> packet_size, <span class="at">y =</span> germination_rate),</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>              <span class="at">width =</span> <span class="fl">0.03</span>, <span class="at">height =</span> <span class="fl">0.004</span>, <span class="at">alpha =</span> <span class="fl">0.25</span>,</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>              <span class="at">colour =</span> st<span class="sc">$</span>blue, <span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span>                                <span class="co"># simulated packets (context)</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_linerange</span>(<span class="at">data =</span> by_size, <span class="fu">aes</span>(<span class="at">x =</span> packet_size, <span class="at">ymin =</span> lo95, <span class="at">ymax =</span> hi95),</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>                 <span class="at">linewidth =</span> <span class="fl">1.2</span>, <span class="at">colour =</span> st<span class="sc">$</span>vermillion) <span class="sc">+</span>                <span class="co"># middle 95% per size (3.87:1)</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">30</span>, <span class="at">y =</span> <span class="fl">0.83</span>, <span class="at">label =</span> <span class="st">"Claimed: 80%"</span>,</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>           <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">size =</span> <span class="fl">3.5</span>, <span class="at">colour =</span> st<span class="sc">$</span>ink) <span class="sc">+</span>                      <span class="co"># in the gap between 20 and 50</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>  <span class="co"># key for the funnel: a small grey swatch, then dark text</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"rect"</span>, <span class="at">xmin =</span> <span class="dv">80</span>, <span class="at">xmax =</span> <span class="dv">92</span>, <span class="at">ymin =</span> <span class="fl">0.565</span>, <span class="at">ymax =</span> <span class="fl">0.635</span>,</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>           <span class="at">fill =</span> <span class="st">"grey92"</span>, <span class="at">colour =</span> st<span class="sc">$</span>grey, <span class="at">linewidth =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">100</span>, <span class="at">y =</span> <span class="fl">0.60</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="fl">3.2</span>, <span class="at">colour =</span> st<span class="sc">$</span>ink,</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">"Grey funnel: where 95% of</span><span class="sc">\n</span><span class="st">honest packets should land"</span>) <span class="sc">+</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>  <span class="co"># key for the bars: a short vermillion bar, then dark text (vermillion text fails 4.5:1)</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"segment"</span>, <span class="at">x =</span> <span class="dv">86</span>, <span class="at">xend =</span> <span class="dv">86</span>, <span class="at">y =</span> <span class="fl">0.41</span>, <span class="at">yend =</span> <span class="fl">0.49</span>,</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>           <span class="at">colour =</span> st<span class="sc">$</span>vermillion, <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">100</span>, <span class="at">y =</span> <span class="fl">0.45</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="fl">3.2</span>, <span class="at">colour =</span> st<span class="sc">$</span>ink,</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">"Orange bars: middle 95% of</span><span class="sc">\n</span><span class="st">simulated packets"</span>) <span class="sc">+</span></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">500</span>)) <span class="sc">+</span></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span>                                        <span class="co"># zoom, don't drop dots jittered past 0% or 100%</span></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> hero_title, <span class="at">subtitle =</span> hero_subtitle,</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Seeds in the packet (log scale)"</span>, <span class="at">y =</span> <span class="st">"Share of seeds that grew"</span>,</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption =</span> <span class="st">"Synthetic data: 2,000 simulated packets per size, 150 shown as dots."</span>) <span class="sc">+</span></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_seeingthings</span>()</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a><span class="co"># ---- 4. Save a PNG for listing cards and LinkedIn previews ---------------------------------------------------------</span></span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"stories/images/seed-sim-hero.png"</span>, seed_hero, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">5</span>, <span class="at">dpi =</span> <span class="dv">200</span>, <span class="at">bg =</span> <span class="st">"white"</span>)</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>alt_text <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>   <span class="st">"Funnel chart. Horizontal axis: seeds per packet, 5 to 500, on a log scale. Vertical axis: share of seeds that grew. A dashed line marks the packet's 80%% claim, and a grey funnel, wide on the left and narrow on the right, shows where 95%% of honest packets should land. Orange bars mark where the middle 95%% of simulated packets actually landed, and they match the funnel closely. Dots for simulated packets fill the funnel: the middle 95%% of 5-seed packets ranged from %.0f%% to %.0f%%, and of 500-seed packets from %.0f%% to %.0f%%."</span>,</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> small<span class="sc">$</span>lo95, <span class="dv">100</span> <span class="sc">*</span> small<span class="sc">$</span>hi95, <span class="dv">100</span> <span class="sc">*</span> big<span class="sc">$</span>lo95, <span class="dv">100</span> <span class="sc">*</span> big<span class="sc">$</span>hi95)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>What to notice: <code>group_by()</code> and <code>summarise()</code> work like SQL’s <code>GROUP BY</code>; <code>quantile()</code> finds the middle 95% of simulated packets; and <code>qbinom()</code> draws the funnel straight from the maths, so the chart compares the simulation with theory.</p>
 </div>
 </div>
@@ -467,9 +586,9 @@ Figure&nbsp;1: Each blue dot is one simulated packet. The grey funnel shows wher
 <li><strong>Synthetic?</strong> Yes.</li>
 </ul>
 <!-- MAP CHECKLIST (not shown on the page):
-     vault/<same folder as f1-pole-position.md>/seed-simulator.md exists with type: exhibit, and links to
+     vault/exhibit-02-seed-simulator.md (type: exhibit) links to
      concept [[law-of-large-numbers]], technique [[monte-carlo-simulation]], bias [[law-of-small-numbers]].
-     Then run: uv run python python/build_graph.py vault data/graph/graph.json -->
+     After any vault change, run: uv run python python/build_graph.py vault data/graph/graph.json -->
 
 
 </section>
