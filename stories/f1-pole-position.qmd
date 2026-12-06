@@ -56,7 +56,7 @@ alt_text <- sprintf(
 ```
 
 ::: {.callout-note appearance="minimal"}
-**Verdict: Confounded** · Wing: Decision Corridor · Technique: Spearman's rank correlation, then regression with a covariate · Brain trap: narrative fallacy
+[Confounded]{.verdict .verdict-confounded} · Wing: Decision Corridor · Technique: Spearman's rank correlation, then regression with a covariate · Brain trap: narrative fallacy
 :::
 
 ## Double Take: guess first

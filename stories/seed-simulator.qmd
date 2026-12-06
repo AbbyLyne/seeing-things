@@ -38,7 +38,7 @@ num <- function(x) format(x, big.mark = ",")
 A seed packet promises that 80% of its seeds will grow. You plant 10 and only 6 come up. Was the packet lying? Usually not. Small samples swing much further than our gut expects, and the smaller the sample, the wilder the swing.
 
 ::: {.callout-note appearance="minimal"}
-**Verdict: Coincidence** · Wing: Mostly Noise · Technique: Monte Carlo simulation of a binomial process, shown as a funnel plot · Brain trap: belief in the law of small numbers
+[Coincidence]{.verdict .verdict-coincidence} · Wing: Mostly Noise · Technique: Monte Carlo simulation of a binomial process, shown as a funnel plot · Brain trap: belief in the law of small numbers
 :::
 
 ## Double Take: guess first
