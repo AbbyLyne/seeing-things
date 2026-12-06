@@ -21,9 +21,10 @@ $body-color: $st-ink;
 $link-color: $st-blue;   // 5.19:1 on white, passes for text
 $primary:    $st-blue;   // buttons, and probably the navbar: look at it after rendering
 
-// Fonts: uncomment once chosen; the fallbacks keep the site working meanwhile
-// $web-font-path: "https://fonts.googleapis.com/css2?family=...&display=swap";
-// $font-family-sans-serif: "Body Font", system-ui, -apple-system, "Segoe UI", sans-serif;
+// Fonts: Anek Latin for body and headings (headings inherit); fallbacks if the download fails.
+$web-font-path: "https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600;700&display=swap";
+$font-family-sans-serif: "Anek Latin", system-ui, -apple-system, "Segoe UI", sans-serif;
+// only needed if headings ever use a different font. ->
 // $headings-font-family:   "Heading Font", $font-family-sans-serif;
 
 /*-- scss:rules --*/
