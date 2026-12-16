@@ -43,3 +43,4 @@
 | 1 Dec 2026 | R | Pasted block with `<name>` placeholder: nothing ran, not even `source()` | R parses a whole submission before running it | Run new code one line at a time; replace placeholders before running |
 | 1 Dec 2026 | R | `object 'f1' not found` when sourcing the plot script | The plot script depends on the model script | Check the exhibit's setup chunk for the order scripts must run in |
 | 1 Dec 2026 | Charts | Read a metro chart "weighted by length" as showing usage | Assumed one measure stood in for another | Read what a chart measures before reading its story |
+| 16 Dec | Guessed random walks would give fewer or the same "significant" correlations; they gave about 11× more, and corrections didn't fix it | Summed random steps make trends; the p-value assumes independent years, so trending series get p-values that are far too small | Correlate year-on-year changes, not levels, when series trend (Exhibit 3's real NZ data) | 
