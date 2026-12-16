@@ -1,0 +1,47 @@
+version: 2
+
+# Can live as its own file (dbt reads every .yml in models/), or merge into your existing YAML.
+
+models:
+  - name: stg_sim__corr_machine_pairs
+    description: "SYNTHETIC. One row per pair of chance-only series (Exhibit 3), typed and tidied."
+    columns:
+      - name: kind
+        description: "Type of noise: white_noise (fresh draw each year) or random_walk (running total of draws)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["white_noise", "random_walk"]
+      - name: series_a
+        description: "First series in the pair, 1-200; always smaller than series_b."
+        data_tests: [not_null]
+      - name: series_b
+        description: "Second series in the pair, 1-200."
+        data_tests: [not_null]
+      - name: n_years
+        description: "Number of points behind each correlation."
+        data_tests: [not_null]
+      - name: r
+        description: "Pearson correlation between the two series, -1 to 1."
+        data_tests: [not_null]
+
+  - name: corr_machine_pairs
+    description: "Exhibit 3 story mart: every pair with |r| and the t statistic R turns into p-values."
+    columns:
+      - name: kind
+        description: "white_noise or random_walk."
+      - name: series_a
+        description: "First series in the pair."
+      - name: series_b
+        description: "Second series in the pair."
+      - name: n_years
+        description: "Points behind each r."
+      - name: r
+        description: "Pearson correlation."
+      - name: abs_r
+        description: "Strength of the correlation, ignoring direction."
+        data_tests: [not_null]
+      - name: t_stat
+        description: "r * sqrt((n - 2) / (1 - r^2)); same sign as r."
+        data_tests: [not_null]

@@ -1,10 +1,16 @@
 version: 2
 
 sources:
-  - name: sim                                  # in SQL: source('sim', 'seed_germination')
+  - name: sim                                   # in SQL: source('sim', 'seed_germination')
     description: "SYNTHETIC data made by python/seed_sim.py (seed 2026). Not real seeds: no licence needed."
     meta:
       external_location: "../data/raw/sim/{name}.parquet"   # {name} = the table name below
     tables:
-      - name: seed_germination                 # -> ../data/raw/sim/seed_germination.parquet
+      - name: seed_germination                  # -> ../data/raw/sim/seed_germination.parquet
         description: "One row per simulated packet: 6 packet sizes x 2,000 packets, each seed growing with probability 0.8."
+
+      - name: corr_machine_pairs                # -> ../data/raw/sim/corr_machine_pairs.parquet
+        description: >
+          SYNTHETIC. Every pair of 200 chance-only series, for two kinds of noise
+          (white noise and random walks), 30 years each, with Pearson r.
+          Made by python/corr_machine_sim.py with seed 2026.
